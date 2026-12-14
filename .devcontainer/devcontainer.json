@@ -1,0 +1,47 @@
+{
+    "name": "UIB 23200 - Tema 8: Ecosistema Científico (Python 3.13)",
+
+    "image": "mcr.microsoft.com/devcontainers/python:1-3.13-bookworm",
+
+    "features": {
+        "ghcr.io/devcontainers-extra/features/uv:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "charliermarsh.ruff",
+                "GitHub.copilot",
+                "GitHub.copilot-chat",
+                "marimo-team.vscode-marimo",
+                "astral-sh.ty",
+                "oderwat.indent-rainbow"
+            ],
+
+            "settings": {
+                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+                "marimo.pythonPath": "${containerWorkspaceFolder}/.venv/bin/python"
+            }
+        }
+    },
+
+    "postCreateCommand": "uv sync",
+    "updateContentCommand": "uv sync",
+
+    "containerEnv": {
+        "UV_CACHE_DIR": "/home/vscode/.cache/uv"
+    },
+
+    "forwardPorts": [2718],
+    "portsAttributes": {
+        "2718": {
+            "label": "Marimo",
+            "onAutoForward": "openPreview"
+        }
+    },
+
+    "remoteUser": "vscode"
+}
